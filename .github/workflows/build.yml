@@ -28,6 +28,6 @@ jobs:
         run: ./gradlew assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: noxboost-release
+          name: noxspace-release
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
