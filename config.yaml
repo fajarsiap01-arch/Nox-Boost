@@ -1,0 +1,28 @@
+theme:
+  bg: "#0a0a0c"
+  panel: "#121216"
+  accent: "#ff0033"
+  accent2: "#00e5ff"
+  text: "#e5e7eb"
+  dim: "#6b7280"
+
+boost:
+  process_priority: high
+  memory_trim: true
+  cpu_governor: performance
+  disable_services: true
+  network_priority: true
+  visual_trim: true
+  temp_cleanup: true
+
+games:
+  - name: "Valorant"
+    exe: "VALORANT-Win64-Shipping.exe"
+  - name: "Dota 2"
+    exe: "dota2.exe"
+  - name: "GTA V"
+    exe: "GTA5.exe"
+  - name: "CS2"
+    exe: "cs2.exe"
+
+backup_file: noxboost_state.json
