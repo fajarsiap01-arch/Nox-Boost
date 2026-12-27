@@ -22,7 +22,11 @@ object ShizukuHelper {
     fun exec(cmd: String): String {
         if (!isBinderAlive() || !hasPermission()) return "no shizuku perm"
         return try {
-            val p = Shizuku.newProcess(arrayOf("sh", "-c", cmd), null, null)
+            val method = Shizuku::class.java.getDeclaredMethod(
+                "newProcess", Array<String>::class.java, Array<String>::class.java, String::class.java
+            )
+            method.isAccessible = true
+            val p = method.invoke(null, arrayOf("sh", "-c", cmd), null, null) as Process
             val out = p.inputStream.bufferedReader().readText()
             val err = p.errorStream.bufferedReader().readText()
             p.waitFor()
